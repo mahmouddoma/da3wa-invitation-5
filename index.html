@@ -19,7 +19,7 @@
   <body>
     <app-root></app-root>
   <script>
-(function(){var parts=["main-1.js", "main-2.js", "main-3.js", "main-4.js", "main-5.js", "main-6.js"];Promise.all(parts.map(function(p){return fetch(p).then(function(r){return r.text();});})).then(function(t){var u=URL.createObjectURL(new Blob([t.join("")],{type:"text/javascript"}));import(u);});})();
+(function(){var parts=["main-1.js", "main-2.js", "main-3.js", "main-4.js", "main-5.js", "main-6.js"];Promise.all(parts.map(function(p){return fetch(p).then(function(r){return r.text();}).then(function(s){return s.replace(/\n$/,"");});})).then(function(t){var u=URL.createObjectURL(new Blob([t.join("")],{type:"text/javascript"}));import(u);});})();
 </script>
 </body>
 </html>
